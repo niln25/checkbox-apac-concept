@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Checkbox in Australia &amp; Asia-Pacific — concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Instrument Sans and Source Serif 4 stand in for Checkbox's licensed Stk Bureau faces. Geist Mono is theirs. -->
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafbf4; --surface:#f0f1e9; --ink:#332b2b; --muted:#756b6b;
+  --mint:#03f79a; --mint-border:#02c67b; --footer:#1f1a1a;
+  --sans:"Instrument Sans",system-ui,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --mono:"Geist Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.4,0,.2,1); --ease-out:cubic-bezier(.22,1,.36,1);
+  --gutter:24px; --nav-h:100px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid #05496e;outline-offset:2px}
+.skip{position:absolute;left:var(--gutter);top:-60px;z-index:80;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--bg)}
+.skip:focus{top:12px}
+.label{font-family:var(--mono);font-weight:500;font-size:14px;line-height:1.3;letter-spacing:.03em;text-transform:uppercase}
+
+/* ---------- Nav ---------- */
+.site-header{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);background:var(--bg)}
+.bar{display:flex;align-items:center;height:100%;padding:0 var(--gutter)}
+.logo{flex:none}
+.logo img{width:211px;height:36px}
+.primary{margin-left:auto;margin-right:20px}
+.primary>ul{display:flex;gap:8px}
+.primary>ul>li>button,.primary>ul>li>a{display:flex;align-items:center;height:48px;padding:0 20px;border-radius:8px;white-space:nowrap;transition:background-color .15s var(--ease)}
+.primary>ul>li>button:hover,.primary>ul>li>a:hover,.primary button[aria-expanded="true"]{background:var(--surface)}
+.actions{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 24px;border:2px solid;border-radius:8px;white-space:nowrap;transition:border-radius .35s var(--ease),opacity .35s var(--ease)}
+.btn:hover{border-radius:26px}
+.btn-primary{background:var(--mint);border-color:var(--mint-border)}
+.btn-secondary{background:var(--surface);border-color:var(--surface)}
+
+/* Dropdown panels */
+.panel{position:absolute;top:var(--nav-h);left:var(--gutter);right:var(--gutter);display:grid;grid-template-columns:2fr 1fr;gap:40px;padding:40px;background:var(--bg);border:1px solid var(--surface);border-radius:16px 16px 24px 24px;box-shadow:0 24px 48px -16px rgba(51,43,43,.18);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s var(--ease),transform .35s var(--ease-out),visibility 0s .2s}
+/* bridge the gap so the pointer can travel from the button to the panel */
+.panel::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px}
+.panel.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .35s var(--ease-out),visibility 0s}
+.eyebrow{margin:0 0 12px 16px;color:var(--muted);font-size:12px}
+.links{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,4),auto);gap:4px 24px;align-content:start}
+.links a,.feature{display:block;padding:12px 16px;border-radius:12px;transition:background-color .15s var(--ease)}
+.links a:hover,.feature:hover{background:var(--surface)}
+.links .label,.feature .label{display:block}
+.desc{display:block;margin-top:4px;color:var(--muted);font-size:14px;line-height:1.4}
+.aside{border-left:1px solid var(--surface);padding-left:24px}
+.feature img{width:100%;height:170px;object-fit:cover;border-radius:12px;background:var(--surface);margin-bottom:12px}
+
+/* Mobile menu */
+.burger{display:none;margin-left:auto;width:44px;height:44px;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s var(--ease),background-color .1s}
+.burger span{position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{transform:translateY(-7px)}
+.burger span::after{transform:translateY(7px)}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:rotate(-45deg)}
+.drawer{position:fixed;top:var(--nav-h);left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;padding:12px;background:var(--bg);border:1px solid var(--surface);border-radius:16px;box-shadow:0 8px 32px rgba(51,43,43,.12);overflow-y:auto;overscroll-behavior:contain}
+.drawer[hidden]{display:none}
+.drawer summary,.drawer .row{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 12px;cursor:pointer;list-style:none;font-size:17px}
+.drawer summary::-webkit-details-marker{display:none}
+.drawer summary::after,.drawer .row::after{content:"";width:7px;height:7px;border:solid var(--ink);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .25s var(--ease)}
+.drawer details[open] summary::after{transform:rotate(135deg)}
+.drawer details a{display:flex;align-items:center;min-height:44px;padding:0 24px;border-radius:12px;font-size:13px}
+.drawer .actions{margin-top:auto;padding-top:24px}
+.drawer .btn{flex:1;padding:0 12px}
+
+@media (max-width:1279px){
+  .logo img{width:164px;height:28px}
+  .label{font-size:13px}
+  .primary{margin-right:12px}
+  .primary>ul{gap:0}
+  .primary>ul>li>button,.primary>ul>li>a{padding:0 10px}
+  .btn{padding:0 14px}
+}
+@media (max-width:1099px){
+  :root{--gutter:16px}
+  .primary .label,.bar>.actions .label{font-size:11px;letter-spacing:0}
+  .logo img{width:135px;height:23px}
+  .primary>ul>li>button,.primary>ul>li>a{padding:0 7px}
+  .btn{padding:0 10px}
+  .panel{gap:24px;padding:24px}
+}
+@media (max-width:1023px){
+  :root{--nav-h:80px}
+  .primary,.bar>.actions{display:none}
+  .burger{display:grid}
+  .logo img{width:164px;height:28px}
+  .drawer .label{font-size:13px}
+}
+@media (min-width:1024px){.drawer{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;display:flex;flex-direction:row;align-items:center;height:clamp(640px,85vh,780px);margin:0 var(--gutter);border-radius:16px;overflow:hidden;background:#41b9fb}
+.hero .art{position:absolute;right:0;bottom:0;height:100%;aspect-ratio:2688/1152;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+.hero .art picture img{display:block;width:100%;height:100%}
+.view{position:absolute;left:65.104%;top:6.076%;width:17.262%;height:63.368%;opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
+.view.is-on{opacity:1}
+.cities{position:absolute;left:80px;bottom:32px;z-index:1;display:flex;gap:8px}
+.cities[hidden]{display:none}
+.city{min-height:44px;padding:0 16px;border:1px solid rgba(51,43,43,.35);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .3s var(--ease),border-radius .3s var(--ease)}
+.city:hover{border-radius:22px}
+.pause{display:grid;place-items:center;width:44px;padding:0}
+.pause[hidden]{display:none}
+.pause svg{width:14px;height:14px;fill:currentColor}
+.pause .i-play,.pause.is-paused .i-pause{display:none}
+.pause.is-paused .i-play{display:block}
+.city[aria-pressed="true"]{background:var(--bg);border-color:var(--bg)}
+.hero-copy{position:relative;width:min(665px,54%);padding:0 0 48px 80px}
+.hero h1{margin:0 0 24px;font:500 56px/1.05 var(--sans);letter-spacing:-.03em;text-wrap:balance}
+.hero-sub{max-width:520px;margin:0 0 24px;font:400 24px/1.3 var(--serif)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn{height:54px}
+.hero .btn-secondary{background:var(--bg);border-color:var(--bg)}
+.hero-sub,.hero-ctas{animation:rise .7s var(--ease-out) .1s both}
+.hero-ctas{animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translate3d(0,32px,0)}}
+@media (min-width:1024px) and (max-width:1439px){.hero .art{height:94%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%),linear-gradient(180deg,transparent,#000 2.2%);mask-image:linear-gradient(90deg,transparent,#000 14%),linear-gradient(180deg,transparent,#000 2.2%);-webkit-mask-composite:source-in;mask-composite:intersect}}
+@media (min-width:1024px) and (max-width:1279px){.hero .art{height:82%}}
+@media (max-width:1279px){
+  .hero{height:clamp(600px,85vh,680px)}
+  .hero-copy{width:48%;padding-left:48px}
+  .cities{left:48px}
+  .hero h1{font-size:46px}
+  .hero-sub{font-size:20px}
+}
+@media (max-width:1099px){
+  .hero{height:620px}
+  .hero-copy{width:46%;padding-left:32px}
+  .cities{left:32px;bottom:24px;gap:6px}
+  .city{padding:0 10px;font-size:12px}
+  .hero h1{font-size:40px}
+  .hero-sub{font-size:18px}
+  .hero .btn{padding:0 18px}
+}
+@media (max-width:1023px){
+  .hero{flex-direction:column;align-items:stretch;height:auto}
+  .hero .art{order:2}
+  .hero-copy{width:auto;max-width:640px;padding:32px 24px 0}
+  .hero h1{font-size:42px}
+  .hero-sub{font-size:20px}
+  .hero .art{position:relative;width:100%;max-width:640px;height:auto;aspect-ratio:1320/1152;margin:16px auto 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+}
+
+/* ---------- APAC trust strip ---------- */
+.trust{padding:72px var(--gutter)}
+.trust h2{margin:0 0 40px;font-weight:400;text-align:center;text-wrap:balance}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);align-items:center;justify-items:center;gap:32px 24px;max-width:1280px;margin:0 auto}
+.logos li{display:grid;place-items:center;min-height:56px;text-align:center}
+.logos img{height:auto}
+.wordmark{font:600 19px/1.1 var(--sans);letter-spacing:-.01em;text-wrap:balance}
+@media (max-width:1023px){.trust{padding:56px var(--gutter)}.logos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:599px){.trust h2{margin-bottom:28px}.logos{grid-template-columns:repeat(2,1fr)}}
+
+@media (max-width:1023px){
+  .view{left:28.939%;width:35.152%}
+  .cities{position:static;order:3;display:grid;grid-template-columns:repeat(4,auto);justify-content:center;padding:16px}
+  .cities[hidden]{display:none}
+}
+@media (max-width:1023px){.cities{grid-template-columns:repeat(4,auto) 44px}}
+@media (max-width:599px){.cities{grid-template-columns:1fr 1fr}.pause{grid-column:1/-1;justify-self:center}}
+@media (max-width:599px){.hero .art{-webkit-mask-image:none;mask-image:none}}
+
+/* Sections arrive here one at a time */
+main{padding-top:var(--nav-h)}
+.values{margin:0 var(--gutter);padding:96px 56px;border-radius:16px;background:var(--surface)}
+.values-head{margin:0 auto 48px;max-width:760px;text-align:center}
+.values-head .label{margin:0 0 16px}
+.values h2{margin:0;font:500 48px/1.05 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1280px;margin:0 auto;padding:0;list-style:none}
+.card{display:flex;flex-direction:column;padding:24px;border-radius:16px;background:var(--bg)}
+.card-icon{display:grid;place-items:center;width:56px;height:56px;margin-bottom:40px;border-radius:12px;background:var(--accent)}
+.card-icon svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 12px;font:500 24px/1.2 var(--sans);letter-spacing:-.01em;text-wrap:balance}
+.card p{margin:0;font:400 17px/1.45 var(--serif)}
+.card a{margin-top:auto;padding-top:20px;min-height:44px;color:var(--ink)}
+@media (max-width:1099px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.values{padding:72px 32px}.values h2{font-size:40px}}
+@media (max-width:599px){.cards{grid-template-columns:1fr}.values{padding:56px 16px}.values h2{font-size:32px}.values-head{margin-bottom:32px}.card-icon{margin-bottom:24px}}
+.product{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head media" "list media";grid-template-rows:auto 1fr;column-gap:64px;max-width:1328px;margin:0 auto;padding:96px var(--gutter)}
+.product-head{grid-area:head;margin-bottom:32px}
+.product h2{margin:0 0 16px;font:500 48px/1.05 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.product-head p{margin:0;font:400 20px/1.4 var(--serif)}
+.steps{margin:0;padding:0;list-style:none}
+.step{border-top:1px solid #dfe0d7}
+.step h3{margin:0;font:500 26px/1.2 var(--sans);letter-spacing:-.01em}
+.step button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:64px;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-align:left;color:var(--muted);cursor:pointer}
+.step button[aria-expanded="true"],.step button:hover{color:var(--ink)}
+.step-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease-out),visibility .45s}
+.step-body>div{overflow:hidden}
+.step-body p{margin:0;padding-bottom:20px;font:400 17px/1.45 var(--serif)}
+.step.is-open .step-body{grid-template-rows:1fr;visibility:visible}
+.product-cta{margin:24px 0 0}
+@property --fill{syntax:'<percentage>';inherits:true;initial-value:0%}
+.step{--fill:0%;transition:--fill .6s var(--ease)}
+.step.is-open{--fill:100%}
+.step-title{background:linear-gradient(90deg,var(--ink) var(--fill),#948d8a var(--fill));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step button .label{transition:color .4s var(--ease)}
+.step button:hover .step-title{--fill:100%}
+.product.is-pinned{position:sticky;padding-top:24px;padding-bottom:24px}
+.product.is-pinned .step{transition:--fill .2s linear}
+@media (min-width:1024px) and (max-height:820px){.product.is-pinned{padding-top:8px;padding-bottom:8px}.product.is-pinned h2{font-size:36px}.product.is-pinned .product-head{margin-bottom:16px}.product.is-pinned .product-head p{font-size:17px}.product.is-pinned .step button{min-height:46px}.product.is-pinned .step h3{font-size:21px}.product.is-pinned .step-body p{padding-bottom:12px;font-size:15px}.product.is-pinned .product-cta{margin-top:12px}.product.is-pinned .product-cta .btn{height:44px}.product.is-pinned .stage{margin-top:40px}}
+@media (max-width:1023px){.product.is-pinned .step button{min-height:48px}.product.is-pinned .step-body p{padding-bottom:12px;font-size:16px}.product.is-pinned .product-cta{display:none}}
+.stage{grid-area:media;position:relative;align-self:start;margin-top:72px;aspect-ratio:1100/720;border-radius:16px;overflow:hidden;background:var(--surface)}
+.stage>img,.stage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+.stage>video{object-position:center}
+.stage>.is-on{opacity:1;visibility:visible}
+.stage .pause{position:absolute;right:12px;bottom:12px;height:44px;border:1px solid rgba(51,43,43,.35);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+@media (max-width:1023px){.product{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "media" "list";grid-template-rows:none;padding:64px var(--gutter)}.stage{margin:0 0 24px}.product h2{font-size:40px}}
+@media (max-width:599px){.product{padding:56px var(--gutter)}.product h2{font-size:32px}.step h3{font-size:21px}.product-head p{font-size:18px}}
+.proof{margin:0 var(--gutter);padding:96px 56px;border-radius:16px;background:var(--surface)}
+.proof h2{max-width:760px;margin:0 auto 48px;font:500 48px/1.05 var(--sans);letter-spacing:-.02em;text-align:center;text-wrap:balance}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1280px;margin:0 auto;padding:0;list-style:none}
+.story{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--bg)}
+.story-photo>img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.story-body{display:flex;flex:1;flex-direction:column;padding:24px}
+.story .label{margin:0 0 12px}
+.story h3{margin:0 0 12px;font:500 24px/1.2 var(--sans);letter-spacing:-.01em;text-wrap:balance}
+.story-body>p:not(.label){margin:0;font:400 17px/1.45 var(--serif)}
+.story figure{margin:auto 0 0;padding-top:24px}
+.story blockquote{margin:0 0 12px;padding-left:16px;border-left:3px solid var(--mint-border);font:400 20px/1.35 var(--serif)}
+.story figcaption{font:400 14px/1.4 var(--sans);color:var(--muted)}
+.story a{display:flex;align-items:center;min-height:44px;margin:16px 0 0;color:var(--ink)}
+.story{transition:translate .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.story-photo{overflow:hidden}
+.story-photo>img{transition:scale .6s var(--ease-out)}
+.story a{align-self:flex-start;gap:8px}
+.read{padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s var(--ease-out)}
+.arrow{transition:translate .35s var(--ease-out)}
+.story a:hover .read,.story a:focus-visible .read{background-size:100% 1.5px}
+.story a:hover .arrow,.story a:focus-visible .arrow{translate:6px 0}
+@media (hover:hover){.story:hover,.story:focus-within{translate:0 -8px;box-shadow:0 18px 36px -18px rgba(51,43,43,.28)}.story:hover img,.story:focus-within img{scale:1.04}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:1099px){.proof{padding:72px 32px}.proof h2{font-size:40px}.stories{grid-template-columns:minmax(0,1fr);max-width:600px}}
+@media (max-width:599px){.proof{padding:56px 16px}.proof h2{margin-bottom:32px;font-size:32px}}
+.results{max-width:1328px;margin:0 auto;padding:96px var(--gutter);text-align:center}
+.results h2{margin:0 0 48px;font:500 48px/1.05 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.stat{display:flex;flex-direction:column;align-items:center;padding:48px 24px;border-radius:16px;background:#d5f3d4;color:#0b3b26}
+.stat p{margin:0;max-width:220px;font:400 18px/1.35 var(--serif);text-wrap:balance}
+.stat .stat-num{margin-bottom:12px;max-width:none;font:400 64px/1 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.unit{margin-left:8px;font-size:32px}
+.results .results-note{margin:24px 0 0;font:400 14px/1.4 var(--sans);color:var(--muted)}
+@media (max-width:1099px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.results{padding-top:72px;padding-bottom:72px}.results h2{font-size:40px}}
+@media (max-width:599px){.results{padding-top:56px;padding-bottom:56px}.results h2{margin-bottom:32px;font-size:32px}.stats{gap:8px}.stat{padding:28px 12px}.stat .stat-num{font-size:40px}.unit{margin-left:4px;font-size:22px}.stat p{font-size:16px}}
+.schools{margin:0 var(--gutter);padding:96px 56px;border-radius:16px;background:var(--surface)}
+.schools-top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center;max-width:1280px;margin:0 auto}
+.schools h2{margin:0 0 16px;font:500 48px/1.05 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.schools-top p{margin:0;font:400 20px/1.45 var(--serif)}
+.schools-top .unsw{margin:24px 0;padding:24px;border-radius:16px;background:#3bbaff}
+.unsw h3{margin:0 0 8px;font:500 22px/1.2 var(--sans)}
+.unsw p{font-size:18px}
+.schools .btn{height:auto;min-height:52px;padding-top:8px;padding-bottom:8px;white-space:normal;text-align:center;background:var(--bg);border-color:var(--bg)}
+.schools-art{display:block;width:100%;height:auto;border-radius:16px}
+.unis{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1280px;margin:48px auto 0;padding:0;list-style:none}
+.unis li{display:grid;place-items:center;width:calc((100% - 72px)/7);height:104px;padding:16px;border-radius:12px;background:#fff}
+.unis img{width:100%;height:100%;object-fit:contain}
+@media (max-width:1099px){.schools{padding:72px 32px}.schools h2{font-size:40px}.schools-top{gap:32px}.unis li{width:calc((100% - 36px)/4)}}
+@media (max-width:767px){.schools-top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:599px){.schools{padding:56px 16px}.schools h2{font-size:32px}.schools-top p{font-size:18px}.unis{margin-top:32px;gap:8px}.unis li{width:calc((100% - 8px)/2);height:88px}}
+.awards{max-width:1328px;margin:0 auto;padding:96px var(--gutter)}
+.awards h2{margin:0 0 48px;font:500 48px/1.05 var(--sans);letter-spacing:-.02em;text-align:center;text-wrap:balance}
+.awards .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.awards .card{background:var(--surface)}
+.awards-note{margin:24px auto 0;max-width:720px;font:400 13px/1.45 var(--sans);color:var(--muted);text-align:center}
+@media (max-width:1099px){.awards{padding-top:72px;padding-bottom:72px}.awards h2{font-size:40px}}
+@media (max-width:899px){.awards .cards{grid-template-columns:minmax(0,1fr);max-width:600px}}
+@media (max-width:599px){.awards{padding-top:56px;padding-bottom:56px}.awards h2{margin-bottom:32px;font-size:32px}}
+.final{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center;max-width:1328px;margin:0 auto;padding:96px var(--gutter)}
+.final-card{display:flex;flex-direction:column;align-self:stretch;padding:48px;border-radius:20px;background:var(--ink);color:var(--bg)}
+.final h2{margin:0 0 20px;font:500 42px/1.08 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.final p{margin:0;font:400 22px/1.4 var(--serif)}
+.final-ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;padding-top:40px}
+.final .btn{color:var(--ink)}
+.final :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.final-art{display:block;width:100%;height:auto;aspect-ratio:21/20;object-fit:cover;border-radius:20px}
+@media (max-width:899px){.final{grid-template-columns:minmax(0,1fr);max-width:600px;padding-top:72px;padding-bottom:72px}}
+@media (max-width:599px){.final{gap:16px;padding-top:56px;padding-bottom:56px}.final-card{padding:32px 24px}.final h2{font-size:32px}.final p{font-size:18px}.final-ctas{flex-direction:column;gap:12px;padding-top:32px}}
+.foot{margin:0 var(--gutter) var(--gutter);padding:72px 56px 56px;border-radius:16px;background:var(--footer);color:#fafaf7}
+.foot-inner{max-width:1216px;margin:0 auto}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.foot-logo{display:inline-block}
+.foot-logo img{display:block;width:240px;height:auto}
+.foot-top p{margin:24px 0 12px;font:400 20px/1.4 var(--serif)}
+.foot address{font:400 15px/1.6 var(--sans);font-style:normal;color:#cfc8c8}
+.foot h2{margin:0;font:500 48px/1.05 var(--sans);letter-spacing:-.02em;text-align:right}
+.foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px;margin-top:80px}
+.foot h3{margin:0 0 12px;font:500 24px/1.2 var(--sans)}
+.foot ul{margin:0;padding:0;list-style:none}
+.foot-cols a{display:flex;align-items:center;min-height:44px}
+.foot a{color:inherit;text-decoration:none}
+.foot-cols a:hover,.foot-bottom>a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:12px 40px;margin-top:64px;font:400 16px/1.5 var(--sans)}
+.foot-bottom p{margin:0}
+.foot-bottom>a{display:flex;align-items:center;min-height:44px}
+.foot-social{display:flex;align-items:center;gap:8px;margin-left:auto}
+.foot-social a{display:grid;place-items:center;width:44px;height:44px}
+.foot-mark{display:grid;place-items:center;width:72px;height:72px;margin-left:8px;border-radius:16px;background:var(--mint)}
+@media (max-width:1099px){.foot{padding:56px 32px}.foot h2{font-size:36px}.foot h3{font-size:20px}}
+@media (max-width:899px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:56px}}
+@media (max-width:599px){.foot{padding:40px 16px 56px}.foot-top{flex-direction:column}.foot h2{font-size:36px;text-align:left}.foot-cols{grid-template-columns:minmax(0,1fr);gap:32px}.foot-bottom{flex-direction:column;align-items:flex-start;gap:4px;margin-top:40px}.foot-social{margin:16px 0 0}}
+
+.concept{position:fixed;right:8px;bottom:8px;z-index:60;margin:0;padding:5px 10px;border-radius:48px;background:#fff;border:1px solid #dfe0d7;font-size:11px;line-height:1.2;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .story,.story img,.read,.arrow{transition:none!important}
+  .story,.story img,.arrow{translate:none!important;scale:none!important}
+  .step,.step button .label{transition:none!important}
+  .step-body,.stage>img,.stage>video{transition:none!important}
+  .view,.city{transition:none!important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="#" aria-label="Checkbox home">
+      <img src="https://cdn.ploy.ai/136ee96b-0604-4de2-a622-741c78708f8c/user/c29b8963-checkbox-navigation-logo.svg" alt="Checkbox" width="211" height="36">
+    </a>
+
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        <li data-menu>
+          <button type="button" class="label" aria-expanded="false" aria-controls="m-product">Product</button>
+          <div class="panel" id="m-product">
+            <div>
+              <p class="label eyebrow">Features</p>
+              <ul class="links">
+                <li><a href="https://www.checkbox.ai/solutions/intake-and-triage"><span class="label">Intake &amp; Triage</span><span class="desc">Capture and assign every incoming legal request.</span></a></li>
+                <li><a href="https://www.checkbox.ai/solutions/matter-management"><span class="label">Matter Management</span><span class="desc">Centralize legal matters and team collaboration.</span></a></li>
+                <li><a href="https://www.checkbox.ai/solutions/ai-agent"><span class="label">AI Agent</span><span class="desc">Deliver instant, trusted answers to legal teams.</span></a></li>
+                <li><a href="https://www.checkbox.ai/solutions/dashboard-analytics"><span class="label">Dashboards &amp; Analytics</span><span class="desc">Turn legal data into clear metrics and insights.</span></a></li>
+                <li><a href="https://www.checkbox.ai/solutions/request-tracking"><span class="label">Request Tracking</span><span class="desc">Track work and matter status from intake to close.</span></a></li>
+                <li><a href="https://www.checkbox.ai/solutions/self-service-tool"><span class="label">Self-service Tools</span><span class="desc">Give teams trusted self-service legal resources.</span></a></li>
+                <li><a href="https://www.checkbox.ai/solutions/legal-workflow-automation-software"><span class="label">Process Automation</span><span class="desc">Automate manual work through clear legal workflows.</span></a></li>
+              </ul>
+            </div>
+            <div class="aside">
+              <p class="label eyebrow">Explore</p>
+              <a class="feature" href="https://www.checkbox.ai/product-overview">
+                <img loading="lazy" alt="" width="400" height="170" src="https://cdn.prod.website-files.com/6a309832b8720634f3d50e82/6a422c0aa9f86c8dacecfe41_39d0122faab8561b377769fcc3079a41a7764ade.avif">
+                <span class="label">Product Overview</span><span class="desc">See how Checkbox works across the legal request lifecycle.</span>
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <li data-menu>
+          <button type="button" class="label" aria-expanded="false" aria-controls="m-solutions">Solutions</button>
+          <div class="panel" id="m-solutions">
+            <div>
+              <p class="label eyebrow">By role</p>
+              <ul class="links" style="--rows:2">
+                <li><a href="https://www.checkbox.ai/solutions/in-house-lawyer"><span class="label">In-house Lawyer</span><span class="desc">Clear routine work and focus counsel on high-value matters.</span></a></li>
+                <li><a href="https://www.checkbox.ai/solutions/legal-ops"><span class="label">Legal Ops</span><span class="desc">Standardize intake, automate workflows, and report on demand.</span></a></li>
+                <li><a href="https://www.checkbox.ai/solutions/general-counsel"><span class="label">General Counsel</span><span class="desc">See legal demand, capacity, risk, and business impact.</span></a></li>
+                <li><a href="https://www.checkbox.ai/solutions/it"><span class="label">IT</span><span class="desc">Deploy governed legal automation across the existing stack.</span></a></li>
+              </ul>
+            </div>
+            <div class="aside">
+              <p class="label eyebrow">Explore</p>
+              <a class="feature" href="https://www.checkbox.ai/product-overview">
+                <img loading="lazy" alt="" width="400" height="170" src="https://cdn.prod.website-files.com/6a309832b8720634f3d50e82/6a422c0aa9f86c8dacecfe41_39d0122faab8561b377769fcc3079a41a7764ade.avif">
+                <span class="label">Product Overview</span><span class="desc">See how Checkbox works across the legal request lifecycle.</span>
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <li><a class="label" href="https://www.checkbox.ai/customer-overview">Customers</a></li>
+
+        <li data-menu>
+          <button type="button" class="label" aria-expanded="false" aria-controls="m-resources">Resources</button>
+          <div class="panel" id="m-resources">
+            <div>
+              <p class="label eyebrow">Browse</p>
+              <ul class="links">
+                <li><a href="https://www.checkbox.ai/resources"><span class="label">All Resources</span></a></li>
+                <li><a href="https://www.checkbox.ai/blog"><span class="label">Blog</span></a></li>
+                <li><a href="https://www.checkbox.ai/news"><span class="label">News</span></a></li>
+                <li><a href="https://www.checkbox.ai/podcast/open-door"><span class="label">Open Door Podcast</span></a></li>
+                <li><a href="https://www.checkbox.ai/legal-solution-hub"><span class="label">Legal Tech Hub</span></a></li>
+                <li><a href="https://www.checkbox.ai/webinars"><span class="label">Webinars</span></a></li>
+                <li><a href="https://www.checkbox.ai/ebooks"><span class="label">Guides &amp; eBooks</span></a></li>
+              </ul>
+            </div>
+            <div class="aside">
+              <p class="label eyebrow">Webinar library</p>
+              <a class="feature" href="https://www.checkbox.ai/webinars">
+                <img loading="lazy" alt="" width="400" height="170" src="https://cdn.ploy.ai/136ee96b-0604-4de2-a622-741c78708f8c/user/5a91aa8a-resource-page.webp">
+                <span class="label">Building the legal front door</span>
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <li data-menu>
+          <button type="button" class="label" aria-expanded="false" aria-controls="m-company">Company</button>
+          <div class="panel" id="m-company">
+            <div>
+              <p class="label eyebrow">Company</p>
+              <ul class="links" style="--rows:2">
+                <li><a href="https://www.checkbox.ai/about"><span class="label">About Checkbox</span><span class="desc">Learn more about Checkbox and the team behind the AI Legal Front Door.</span></a></li>
+                <li><a href="https://www.checkbox.ai/careers"><span class="label">Careers</span><span class="desc">See open roles and opportunities to join Checkbox.</span></a></li>
+                <li><a href="https://www.checkbox.ai/partnerships"><span class="label">Partnerships</span><span class="desc">Explore partner programs and ways to work with Checkbox.</span></a></li>
+              </ul>
+            </div>
+            <div class="aside">
+              <a class="feature" href="https://www.checkbox.ai/about">
+                <img loading="lazy" alt="" width="400" height="170" src="https://cdn.ploy.ai/136ee96b-0604-4de2-a622-741c78708f8c/user/89ccc2cd-image.webp">
+                <span class="label">About Checkbox</span>
+              </a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="btn btn-secondary label" href="https://www.checkbox.ai/try-checkbox">Try Checkbox</a>
+      <a class="btn btn-primary label" href="https://www.checkbox.ai/demo">Book a demo</a>
+    </div>
+
+    <button type="button" class="burger" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><span></span></button>
+  </div>
+
+  <nav class="drawer" id="drawer" aria-label="Mobile" hidden></nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="art">
+      <picture>
+        <source media="(max-width: 1023px)" srcset="assets/hero-harbour-mobile.jpg" width="1320" height="1152">
+        <img src="assets/hero-harbour.jpg" width="2688" height="1152" fetchpriority="high" alt="Illustration of a colleague walking through an open door into a legal team's meeting room, with the Sydney Opera House, Harbour Bridge and a ferry behind.">
+      </picture>
+      <img class="view" data-city="auckland" src="assets/view-auckland.webp" width="464" height="730" alt="">
+      <img class="view" data-city="singapore" src="assets/view-singapore.webp" width="464" height="730" alt="">
+      <img class="view" data-city="hongkong" src="assets/view-hongkong.webp" width="464" height="730" alt="">
+    </div>
+    <div class="hero-copy">
+      <h1 id="hero-title">The AI Legal Front&nbsp;Door for Australia &amp;&nbsp;Asia&#8209;Pacific</h1>
+      <p class="hero-sub">Trusted by APAC enterprises including Woolworths, Telstra, Xero and Air New Zealand. Founded in Sydney by UNSW alumni.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary label" href="https://www.checkbox.ai/demo">Book a demo</a>
+        <a class="btn btn-secondary label" href="https://www.checkbox.ai/try-checkbox">Try Checkbox</a>
+      </div>
+    </div>
+    <div class="cities" role="group" aria-label="Change the city seen through the door" hidden>
+      <button type="button" class="city label" data-city="sydney" aria-pressed="true">Sydney</button>
+      <button type="button" class="city label" data-city="auckland" aria-pressed="false">Auckland</button>
+      <button type="button" class="city label" data-city="singapore" aria-pressed="false">Singapore</button>
+      <button type="button" class="city label" data-city="hongkong" aria-pressed="false">Hong Kong</button>
+      <button type="button" class="city pause" aria-label="Pause the changing view" hidden><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.500 1H12v12H8.500z"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.500 1l10 6-10 6z"/></svg></button>
+    </div>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-title">
+    <h2 class="label" id="trust-title" data-reveal>Powering legal operations at leading APAC enterprises</h2>
+    <ul class="logos" data-reveal="stagger">
+      <li><img loading="lazy" src="https://cdn.prod.website-files.com/61b9653424ac8d76d7cfd5db/65a8a7f3b839966e3444a5f2_Woolworths%20Logo.svg" alt="Woolworths" width="140" height="34"></li>
+      <li><img loading="lazy" src="https://cdn.prod.website-files.com/61b9653424ac8d76d7cfd5db/6305a82e2504ff3fff1ea884_Telstra.png" alt="Telstra" width="102" height="40"></li>
+      <li><img loading="lazy" src="https://cdn.prod.website-files.com/61b9653424ac8d76d7cfd5db/65a8a9288c687e3a588b9b69_Xero%20Logo.svg" alt="Xero" width="44" height="44"></li>
+      <li><span class="wordmark">Air New Zealand</span></li>
+      <li><span class="wordmark">Coca-Cola Europacific Partners</span></li>
+      <li><img loading="lazy" src="https://cdn.prod.website-files.com/61b9653424ac8d76d7cfd5db/65a8a8abad9e938924fffc95_Goodman%20Logo.svg" alt="Goodman" width="56" height="56"></li>
+    </ul>
+  </section>
+
+  <section class="values" aria-labelledby="values-title">
+    <div class="values-head" data-reveal>
+      <p class="label">Why APAC teams choose Checkbox</p>
+      <h2 id="values-title">Built for Australian Legal Teams</h2>
+    </div>
+    <ul class="cards">
+      <li class="card">
+        <span class="card-icon" style="--accent:#3BBAFF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span>
+        <h3>Founded in Sydney</h3>
+        <p>Checkbox began at UNSW Sydney, where the first idea came from co-founder Evan Wong’s final-year law assessment. Evan and James Han have since built it into a global platform.</p>
+      </li>
+      <li class="card">
+        <span class="card-icon" style="--accent:#EFF10B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></span>
+        <h3>Security audited</h3>
+        <p>SOC 2 Type II attested and ISO 27001 certified.</p>
+        <a class="label" href="https://www.checkbox.ai/security-and-trust">Security &amp; Trust →</a>
+      </li>
+      <li class="card">
+        <span class="card-icon" style="--accent:#D5F3D4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 10h4a1 1 0 0 1 1 1v10M3 21h18M8 8h3M8 12h3M8 16h3"/></svg></span>
+        <h3>APAC enterprise customers</h3>
+        <p>Woolworths, Telstra, Xero, Coca‑Cola Europacific Partners, Air New Zealand and Goodman already use Checkbox. See how Australia’s leading enterprises transform their legal operations.</p>
+        <a class="label" href="https://www.checkbox.ai/customer-overview">Customer stories →</a>
+      </li>
+      <li class="card">
+        <span class="card-icon" style="--accent:#ED75D3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg></span>
+        <h3>Sydney office</h3>
+        <p>An office at Level 5, 24 Campbell Street, Haymarket, alongside New York and Singapore.</p>
+      </li>
+    </ul>
+  </section>
+
+  <div class="product-track">
+  <section class="product" aria-labelledby="product-title">
+    <div class="product-head" data-reveal>
+      <h2 id="product-title">One Platform. Every Legal Request.</h2>
+      <p>From intake to resolution, Checkbox automates the entire legal operations workflow with no code required.</p>
+    </div>
+    <div class="stage">
+      <img class="is-on" src="https://cdn.ploy.ai/136ee96b-0604-4de2-a622-741c78708f8c/user/bf4a0bc3-product-overview-control-intake.webp" width="792" height="623" loading="lazy" alt="Checkbox dashboard showing structured legal intake conversations">
+      <video src="https://cdn.prod.website-files.com/6a309832b8720634f3d50e82%2F6a395eed045c6e0d483f8e24_CHECKBOX_Digital_UI%201_mp4.mp4" muted loop playsinline preload="none" aria-label="Checkbox workflow builder demo"></video>
+      <img src="https://cdn.ploy.ai/136ee96b-0604-4de2-a622-741c78708f8c/user/a66ae2ad-1.matter-manageent-1-1.webp" loading="lazy" alt="Illustration of a filing cabinet with organised folders, representing matter management">
+      <video src="https://cdn.prod.website-files.com/6a309832b8720634f3d50e82%2F6a395f6fae6d95b16098b528_CHECKBOX_Digital_UI%202_mp4.mp4" muted loop playsinline preload="none" aria-label="Checkbox request automation demo"></video>
+      <video src="https://www.checkbox.ai/videos/connect-systems-optimized.mp4" muted loop playsinline preload="none" aria-label="Animation of Checkbox connecting to other systems"></video>
+      <button type="button" class="pause" aria-label="Pause the demo video" hidden><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.500 1H12v12H8.500z"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.500 1l10 6-10 6z"/></svg></button>
+    </div>
+    <div style="grid-area:list">
+    <ul class="steps">
+      <li class="step is-open">
+        <h3><button type="button" id="step-0" aria-expanded="true" aria-controls="step-body-0"><span class="step-title">Control Intake</span><span class="label" aria-hidden="true">01</span></button></h3>
+        <div class="step-body" id="step-body-0" role="region" aria-labelledby="step-0"><div><p>Centralise every legal request from email, Slack, Teams and web forms. Checkbox reads each one, triages it and routes it to the right place.</p></div></div>
+      </li>
+      <li class="step">
+        <h3><button type="button" id="step-1" aria-expanded="false" aria-controls="step-body-1"><span class="step-title">Build Workflows</span><span class="label" aria-hidden="true">02</span></button></h3>
+        <div class="step-body" id="step-body-1" role="region" aria-labelledby="step-1"><div><p>Create automated legal workflows with no code, for approvals, reviews and handoffs to lawyers. Legal ops builds and changes them without waiting on IT.</p></div></div>
+      </li>
+      <li class="step">
+        <h3><button type="button" id="step-2" aria-expanded="false" aria-controls="step-body-2"><span class="step-title">Manage Every Matter</span><span class="label" aria-hidden="true">03</span></button></h3>
+        <div class="step-body" id="step-body-2" role="region" aria-labelledby="step-2"><div><p>Full matter lifecycle management. Every matter is organised with its status, owner, deadline, context and record.</p></div></div>
+      </li>
+      <li class="step">
+        <h3><button type="button" id="step-3" aria-expanded="false" aria-controls="step-body-3"><span class="step-title">Automate With AI</span><span class="label" aria-hidden="true">04</span></button></h3>
+        <div class="step-body" id="step-body-3" role="region" aria-labelledby="step-3"><div><p>AI handles routine work such as standard NDAs and common policy questions, using your policies and templates, and knows when to bring in a lawyer.</p></div></div>
+      </li>
+      <li class="step">
+        <h3><button type="button" id="step-4" aria-expanded="false" aria-controls="step-body-4"><span class="step-title">Connect Other Tools</span><span class="label" aria-hidden="true">05</span></button></h3>
+        <div class="step-body" id="step-body-4" role="region" aria-labelledby="step-4"><div><p>Connects with Slack, Microsoft Teams, Salesforce, Outlook, Gmail and Ironclad. Works where your people already work.</p></div></div>
+      </li>
+    </ul>
+    <p class="product-cta"><a class="btn btn-primary label" href="https://www.checkbox.ai/demo">Book a demo</a></p>
+    </div>
+  </section>
+  </div>
+
+  <section class="proof" aria-labelledby="proof-title">
+    <h2 id="proof-title" data-reveal>How APAC Enterprises Use Checkbox</h2>
+    <ul class="stories">
+      <li class="story">
+        <div class="story-photo"><img src="https://cdn.ploy.ai/136ee96b-0604-4de2-a622-741c78708f8c/user/ai-goodman-quote-logistics-warehouse-260731091458.webp" loading="lazy" alt="Logistics warehouse" width="1600" height="900"></div>
+        <div class="story-body">
+          <p class="label">Goodman</p>
+          <h3>How Goodman’s Australian legal team sped up document drafting</h3>
+          <p>Business users now draft complex agreements themselves from guided templates, including Heads of Agreement, with consistent wording and built-in controls.</p>
+          <figure><blockquote>“Growing demand for automation reflects the value teams are getting from tools such as Checkbox.”</blockquote><figcaption>Michelle Ban, Technology Lead, Digital Solutions and Enablement</figcaption></figure>
+          <a class="label" href="https://www.checkbox.ai/customers/how-goodmans-australian-legal-team-used-checkbox-to-accelerate-efficiency"><span class="read">Read story</span><span class="arrow" aria-hidden="true">→</span><span class="sr"> about Goodman</span></a>
+        </div>
+      </li>
+      <li class="story">
+        <div class="story-photo"><img src="https://cdn.ploy.ai/136ee96b-0604-4de2-a622-741c78708f8c/user/ai-coca-cola-quote-distribution-clean-260731091724.webp" loading="lazy" alt="Beverage distribution" width="1600" height="900"></div>
+        <div class="story-body">
+          <p class="label">Coca‑Cola Europacific Partners</p>
+          <h3>How Coca‑Cola Europacific Partners automates legal work across teams</h3>
+          <p>Legal, Procurement and People &amp; Culture teams build their own apps, from bank guarantee management to drafting and signing low-risk agreements.</p>
+          <figure><blockquote>“We’ve automated NDAs so 90% are created by users without legal intervention.”</blockquote><figcaption>Richard Conway, Deputy Group General Counsel &amp; Group Company Secretary</figcaption></figure>
+          <a class="label" href="https://www.checkbox.ai/customers/coca-cola-europacific-partners"><span class="read">Read story</span><span class="arrow" aria-hidden="true">→</span><span class="sr"> about Coca‑Cola Europacific Partners</span></a>
+        </div>
+      </li>
+      <li class="story">
+        <div class="story-photo"><img src="https://cdn.ploy.ai/136ee96b-0604-4de2-a622-741c78708f8c/user/ai-woolworths-modern-grocery-retail-260731090548.webp" loading="lazy" alt="Grocery store" width="1600" height="900"></div>
+        <div class="story-body">
+          <p class="label">Woolworths Group</p>
+          <h3>How Woolworths Group delivers legal advice at scale</h3>
+          <p>A central legal front door captures requests, pre-fills key details and routes matters to lawyers by expertise and availability.</p>
+          <figure><blockquote>“Where appropriate, requests are triaged to our team through the legal front door.”</blockquote><figcaption>Ben Langford, General Counsel</figcaption></figure>
+          <a class="label" href="https://www.checkbox.ai/customers/woolworths"><span class="read">Read story</span><span class="arrow" aria-hidden="true">→</span><span class="sr"> about Woolworths Group</span></a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="results" aria-labelledby="results-title">
+    <h2 id="results-title" data-reveal>Measurable Results for Legal Teams</h2>
+    <ul class="stats">
+      <li class="stat">
+        <p class="stat-num"><span class="sr">60%</span><span aria-hidden="true"><span class="count" data-to="60">60</span>%</span></p>
+        <p>Work automated, on average</p>
+      </li>
+      <li class="stat">
+        <p class="stat-num"><span class="sr">70%</span><span aria-hidden="true"><span class="count" data-to="70">70</span>%</span></p>
+        <p>Fewer requests handled directly by lawyers</p>
+      </li>
+      <li class="stat">
+        <p class="stat-num"><span class="sr">100+</span><span aria-hidden="true"><span class="count" data-to="100">100</span>+</span></p>
+        <p>Enterprise legal teams worldwide</p>
+      </li>
+      <li class="stat">
+        <p class="stat-num"><span class="sr">52 days</span><span aria-hidden="true"><span class="count" data-to="52">52</span><span class="unit">days</span></span></p>
+        <p>Average time to a team’s first live workflow</p>
+      </li>
+    </ul>
+    <p class="results-note">Global figures published by Checkbox.</p>
+  </section>
+
+  <section class="schools" aria-labelledby="schools-title">
+    <div class="schools-top">
+      <div data-reveal>
+        <h2 id="schools-title">Investing in Australia’s Legal Future</h2>
+        <p>Checkbox offers its platform pro bono to law schools, so students can build real legal workflows without code. It supports students at universities across APAC, including UNSW Sydney, Monash, UTS, the University of Western Australia, the University of Hong Kong and Singapore Management University.</p>
+        <div class="unsw">
+          <h3>It started at UNSW</h3>
+          <p>Both founders studied at UNSW. The first idea came from Evan Wong’s final-year law assessment.</p>
+        </div>
+        <a class="btn btn-secondary label" href="https://www.checkbox.ai/checkbox-law-schools">Learn more about Checkbox for Law Schools →</a>
+      </div>
+      <img class="schools-art" data-reveal src="https://cdn.ploy.ai/136ee96b-0604-4de2-a622-741c78708f8c/user/c1b15eae-checkbox-law-schools-current-logo.webp" loading="lazy" alt="Illustration of law students using Checkbox on a university campus" width="1536" height="1024">
+    </div>
+    <ul class="unis" data-reveal="stagger" aria-label="Universities">
+      <li><img src="https://cdn.prod.website-files.com/61b9653424ac8d76d7cfd5db/69f052ac4b8766b398aae349_2.-Sydney-Landscape.png.webp" loading="lazy" alt="UNSW Sydney" width="160" height="64"></li>
+      <li><img src="https://cdn.prod.website-files.com/61b9653424ac8d76d7cfd5db/69f058c63529e5e843516cf7_d40c99c3-1641-4f43-9c28-cb8ecb65c9de%20(1).png" loading="lazy" alt="Monash University" width="160" height="64"></li>
+      <li><img src="https://cdn.prod.website-files.com/61b9653424ac8d76d7cfd5db/69f05928e4d9dcdc9451dc22_UTS%20(1).png" loading="lazy" alt="University of Technology Sydney" width="160" height="64"></li>
+      <li><img src="https://cdn.prod.website-files.com/61b9653424ac8d76d7cfd5db/69f0597bda99ece237d0f879_e718a622-879a-4276-9488-ef0a79496a41%20(1).png" loading="lazy" alt="University of Western Australia" width="160" height="64"></li>
+      <li><img src="https://cdn.prod.website-files.com/61b9653424ac8d76d7cfd5db/69f0534bcab3b9e6656d8225_Logo_of_Swinburne_University_of_Technology.svg.png" loading="lazy" alt="Swinburne University of Technology" width="160" height="64"></li>
+      <li><img src="https://cdn.prod.website-files.com/61b9653424ac8d76d7cfd5db/69f05d2b852be66aaee99c27_UTS%20(1)%20(2).png" loading="lazy" alt="University of Hong Kong" width="160" height="64"></li>
+      <li><img src="https://cdn.prod.website-files.com/61b9653424ac8d76d7cfd5db/69f0587bc755219f5225734e_FOS_H_Full%20Colour%20(1).png" loading="lazy" alt="Singapore Management University" width="160" height="64"></li>
+    </ul>
+  </section>
+
+  <section class="awards" aria-labelledby="awards-title">
+    <h2 id="awards-title" data-reveal>Recognised Across the Industry</h2>
+    <ul class="cards">
+      <li class="card">
+        <span class="card-icon" style="--accent:#3BBAFF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <h3>Gartner® Hype Cycle™, 2025</h3>
+        <p>Named a Sample Vendor in the Hype Cycle for Legal, Risk, Compliance and Audit Technologies, for Legal Department Intake and Triage and Legal Chatbots.</p>
+        <a class="label" href="https://www.checkbox.ai/news/checkbox-named-in-gartner-hype-cycle-for-legal-risk-compliance-and-audit-technologies-2025">Announcement →<span class="sr"> about the Gartner Hype Cycle</span></a>
+      </li>
+      <li class="card">
+        <span class="card-icon" style="--accent:#EFF10B"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.500-8"/></svg></span>
+        <h3>LegalTech Breakthrough, 2026</h3>
+        <p>Winner of LegalTech AI Innovation of the Year.</p>
+        <a class="label" href="https://www.checkbox.ai/news/checkbox-named-legaltech-ai-innovation-of-the-year-in-the-2026-legaltech-breakthrough-awards">Announcement →<span class="sr"> about the LegalTech Breakthrough award</span></a>
+      </li>
+      <li class="card">
+        <span class="card-icon" style="--accent:#ED75D3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1.500 4.500 4 5M16 6h4c0 3-1.500 4.500-4 5M12 14v4M8 21h8M9 21c0-2 1-3 3-3s3 1 3 3"/></svg></span>
+        <h3>Theorem LegalTech Awards, 2026</h3>
+        <p>Named Best Overall.</p>
+        <a class="label" href="https://www.checkbox.ai/news/checkbox-named-best-overall-in-the-2026-theorem-legaltech-awards">Announcement →<span class="sr"> about the Theorem award</span></a>
+      </li>
+    </ul>
+    <p class="awards-note">GARTNER and HYPE CYCLE are trademarks of Gartner, Inc. and/or its affiliates. Gartner does not endorse any vendor, product or service depicted in its research.</p>
+  </section>
+
+  <section class="final" aria-labelledby="final-title">
+    <div class="final-card" data-reveal>
+      <h2 id="final-title">See Checkbox in Action for Your Legal Team</h2>
+      <p>Book a personalised demo with our team and discover how Checkbox transforms legal operations for APAC enterprises.</p>
+      <div class="final-ctas">
+        <a class="btn btn-primary label" href="https://www.checkbox.ai/demo">Book a demo</a>
+        <a class="btn btn-secondary label" href="https://www.checkbox.ai/try-checkbox">Try Checkbox</a>
+      </div>
+    </div>
+    <img class="final-art" data-reveal src="https://www.checkbox.ai/images/home/bottom-cta-image.webp" loading="lazy" alt="Illustration of a lawyer at a window desk, signing a long ribbon of paper that spills down the building" width="1008" height="1050">
+  </section>
+</main>
+
+<footer class="foot" aria-labelledby="foot-title">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div>
+        <a class="foot-logo" href="https://www.checkbox.ai/"><img src="https://cdn.prod.website-files.com/6a309832b8720634f3d50e82/6a3a579bba8ca28e5092f0fc_Checkbox_Lockup_RGB_Teal%26White.svg" loading="lazy" alt="Checkbox home" width="290" height="50"></a>
+        <p>Founded in Sydney. Trusted globally.</p>
+        <address>Sydney office<br>Level 5, 24 Campbell Street<br>Haymarket NSW 2000</address>
+      </div>
+      <h2 id="foot-title">Where legal takes control</h2>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div>
+        <h3>Product</h3>
+        <ul>
+          <li><a class="label" href="https://www.checkbox.ai/product-overview">Product Overview</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/solutions/intake-and-triage">Intake &amp; Triage</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/solutions/matter-management">Matter Management</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/solutions/ai-agent">AI Agent</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/solutions/dashboard-analytics">Dashboards &amp; Analytics</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/solutions/request-tracking">Request Tracking</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/solutions/self-service-tool">Self-service Tools</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/solutions/legal-workflow-automation-software">Process Automation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Solutions by Role</h3>
+        <ul>
+          <li><a class="label" href="https://www.checkbox.ai/solutions/in-house-lawyer">In-house Lawyer</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/solutions/legal-ops">Legal Ops</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/solutions/general-counsel">General Counsel</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/solutions/it">IT</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a class="label" href="https://www.checkbox.ai/customer-overview">Customer Stories</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/certifications">Checkbox Certifications</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/checkbox-law-schools">Checkbox for Law Schools</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/careers">Careers</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/partnerships">Partnerships</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/core-values">Culture</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Resources</h3>
+        <ul>
+          <li><a class="label" href="https://www.checkbox.ai/resources">Resources Overview</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/legal-solution-hub">Legal Tech Hub</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/blog">Blog</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/news">News</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/webinars">Webinars</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/ebooks">Guides &amp; eBooks</a></li>
+          <li><a class="label" href="https://www.checkbox.ai/podcast/open-door">Open Door Podcast</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="foot-bottom">
+      <p>Checkbox Software, Inc., 2026 All Rights Reserved</p>
+      <a href="https://www.checkbox.ai/security-and-trust">Security &amp; Trust</a>
+      <a href="https://www.checkbox.ai/legal/master-services-agreement">Legal Policies and Agreements</a>
+      <div class="foot-social">
+        <a href="https://www.youtube.com/@CheckboxAI"><img src="https://cdn.prod.website-files.com/6a309832b8720634f3d50e82/6a3a5a6b44db83dfe3b67413_youtube.svg" loading="lazy" alt="Checkbox on YouTube" width="29" height="29"></a>
+        <a href="https://au.linkedin.com/company/checkboxai"><img src="https://cdn.prod.website-files.com/6a309832b8720634f3d50e82/6a3a5a6bce574fdceca384fb_linkedin.svg" loading="lazy" alt="Checkbox on LinkedIn" width="29" height="29"></a>
+        <span class="foot-mark"><img src="https://cdn.prod.website-files.com/6a309832b8720634f3d50e82/6a3a579a8ae61d11f7d9601d_Checkbox_Avatar_RGB.svg" loading="lazy" alt="" width="45" height="45"></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<p class="concept">Unofficial concept, not affiliated with Checkbox</p>
+
+<script>
+(() => {
+  const menus = [...document.querySelectorAll('[data-menu]')];
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  let timer;
+
+  const set = (li, open) => {
+    li.querySelector('button').setAttribute('aria-expanded', open);
+    li.querySelector('.panel').classList.toggle('open', open);
+  };
+  const closeAll = except => menus.forEach(li => li !== except && set(li, false));
+  const openMenu = li => { clearTimeout(timer); closeAll(li); set(li, true); };
+
+  menus.forEach(li => {
+    const btn = li.querySelector('button');
+    btn.addEventListener('click', e => {
+      // a mouse click on a hover-opened menu should keep it open; keyboard and touch toggle
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      if (open && !(hover.matches && e.detail > 0)) set(li, false); else openMenu(li);
+    });
+    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') openMenu(li); });
+    li.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') timer = setTimeout(() => set(li, false), 150); });
+    li.addEventListener('focusout', e => { if (e.relatedTarget && !li.contains(e.relatedTarget)) set(li, false); });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('[data-menu]')) closeAll(); });
+
+  // Mobile drawer is built from the desktop nav, so the links live in one place
+  const burger = document.querySelector('.burger');
+  const drawer = document.getElementById('drawer');
+  const list = document.createElement('ul');
+  document.querySelectorAll('.primary > ul > li').forEach(li => {
+    const item = document.createElement('li');
+    const trigger = li.firstElementChild;
+    if (trigger.tagName === 'A') {
+      item.innerHTML = `<a class="row" href="${trigger.href}">${trigger.textContent}</a>`;
+    } else {
+      const links = [...li.querySelectorAll('.links a, .feature')]
+        .map(a => [a.href, a.querySelector('.label').textContent])
+        .filter(([href], i, all) => all.findIndex(x => x[0] === href) === i)
+        .map(([href, text]) => { const a = document.createElement('a'); a.className = 'label'; a.href = href; a.textContent = text; return a.outerHTML; });
+      item.innerHTML = `<details name="drawer"><summary>${trigger.textContent}</summary>${links.join('')}</details>`;
+    }
+    list.append(item);
+  });
+  drawer.append(list, document.querySelector('.bar > .actions').cloneNode(true));
+
+  const setDrawer = open => {
+    burger.setAttribute('aria-expanded', open);
+    drawer.hidden = !open;
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    document.getElementById('main').inert = open;
+  };
+  burger.addEventListener('click', () => setDrawer(drawer.hidden));
+  matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setDrawer(false); else closeAll(); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = menus.find(li => li.querySelector('button').getAttribute('aria-expanded') === 'true');
+    if (open) { const inside = open.contains(document.activeElement); set(open, false); if (inside) open.querySelector('button').focus(); }
+    if (!drawer.hidden) { setDrawer(false); burger.focus(); }
+  });
+})();
+</script>
+<script>
+(() => {
+  const box = document.querySelector('.cities');
+  const img = document.querySelector('.art picture img');
+  const base = img.alt;
+  const scenes = {
+    sydney: 'the Sydney Opera House, Harbour Bridge and a ferry',
+    auckland: "Auckland's Sky Tower, Rangitoto and a ferry",
+    singapore: "Singapore's Marina Bay Sands, the Merlion and a bumboat",
+    hongkong: "Hong Kong's skyline, Victoria Peak and a junk boat"
+  };
+  box.hidden = false;
+  const tabs = [...box.querySelectorAll('.city[data-city]')];
+  const pause = box.querySelector('.pause');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, paused = false, onScreen = true, timer;
+  const show = i => {
+    current = i;
+    const city = tabs[i].dataset.city;
+    tabs.forEach((x, n) => x.setAttribute('aria-pressed', String(n === i)));
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('is-on', v.dataset.city === city));
+    img.alt = base.replace(scenes.sydney, scenes[city]);
+  };
+  const run = () => {
+    clearInterval(timer);
+    pause.hidden = still.matches;
+    pause.classList.toggle('is-paused', paused);
+    pause.setAttribute('aria-label', paused ? 'Play the changing view' : 'Pause the changing view');
+    if (paused || still.matches || !onScreen || document.hidden) return;
+    timer = setInterval(() => {
+      const next = (current + 1) % tabs.length;
+      const view = document.querySelector('.view[data-city="' + tabs[next].dataset.city + '"]');
+      if (!view || view.complete) show(next);
+    }, 3000);
+  };
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.city');
+    if (!b) return;
+    if (b === pause) paused = !paused;
+    else { paused = true; show(tabs.indexOf(b)); }
+    run();
+  });
+  document.addEventListener('visibilitychange', run);
+  still.addEventListener('change', run);
+  new IntersectionObserver(([x]) => { onScreen = x.isIntersecting; run(); }).observe(document.querySelector('.art'));
+  run();
+})();
+</script>
+<script>
+(() => {
+  const stage = document.querySelector('.stage');
+  const media = [...stage.querySelectorAll(':scope > img, :scope > video')];
+  const steps = [...document.querySelectorAll('.step')];
+  const pause = stage.querySelector('.pause');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, paused = false, onScreen = false;
+  const sync = () => {
+    media.forEach((m, i) => {
+      m.classList.toggle('is-on', i === current);
+      if (m.tagName !== 'VIDEO') return;
+      // reduced motion: no autoplay, the browser's own controls instead
+      m.controls = still.matches;
+      if (still.matches) m.preload = 'metadata';
+      if (i === current && onScreen && !paused && !still.matches) m.play().catch(() => {});
+      else if (!(still.matches && i === current)) m.pause();
+    });
+    pause.hidden = still.matches || media[current].tagName !== 'VIDEO';
+    pause.classList.toggle('is-paused', paused);
+    pause.setAttribute('aria-label', paused ? 'Play the demo video' : 'Pause the demo video');
+  };
+  const track = document.querySelector('.product-track');
+  const section = track.querySelector('.product');
+  let pinned = false, top = 0, seg = 0;
+  const activate = i => {
+    if (i === current) return;
+    current = i;
+    steps.forEach((x, n) => {
+      x.classList.toggle('is-open', n === i);
+      x.querySelector('button').setAttribute('aria-expanded', String(n === i));
+      x.style.removeProperty('--fill');
+    });
+    sync();
+  };
+  const onScroll = () => {
+    if (!pinned) return;
+    const p = Math.min(Math.max((top - track.getBoundingClientRect().top) / seg, 0), steps.length - .001);
+    const i = Math.floor(p);
+    activate(i);
+    // the title fills over the first 60% of its stretch of scroll
+    steps[i].style.setProperty('--fill', Math.min((p - i) / .6, 1) * 100 + '%');
+  };
+  // pin the section while scrolling moves through the steps, if it fits on screen
+  const layout = () => {
+    track.style.height = '';
+    section.classList.toggle('is-pinned', !still.matches);
+    pinned = false;
+    if (!still.matches) {
+      const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 100;
+      const room = innerHeight - nav;
+      const h = section.offsetHeight;
+      // phones and tablets: the heading scrolls away, then the picture and list stick
+      const skip = innerWidth < 1024 ? stage.offsetTop - 8 : 0;
+      if (h - skip <= room + 24) {
+        pinned = true;
+        top = nav + (skip ? -skip : Math.max((room - h) / 2, 0));
+        seg = innerHeight * .55;
+        section.style.top = top + 'px';
+        track.style.height = h + seg * steps.length + 'px';
+      }
+    }
+    if (!pinned) {
+      section.classList.remove('is-pinned');
+      steps.forEach(x => x.style.removeProperty('--fill'));
+    }
+    onScroll();
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  };
+  steps.forEach((step, i) => step.querySelector('button').addEventListener('click', () => {
+    if (!pinned) return activate(i);
+    const start = track.getBoundingClientRect().top + scrollY - top;
+    scrollTo({ top: start + seg * (i + .65), behavior: 'smooth' });
+  }));
+  addEventListener('scroll', onScroll, { passive: true });
+  let width = innerWidth, height = innerHeight;
+  addEventListener('resize', () => {
+    // ignore the small height changes from mobile browser toolbars
+    if (innerWidth === width && Math.abs(innerHeight - height) < 120) return;
+    width = innerWidth; height = innerHeight; layout();
+  });
+  still.addEventListener('change', layout);
+  document.fonts.ready.then(layout);
+  pause.addEventListener('click', () => { paused = !paused; sync(); });
+  still.addEventListener('change', sync);
+  new IntersectionObserver(([x]) => { onScreen = x.isIntersecting; sync(); }, { threshold: .25 }).observe(stage);
+  sync();
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// Scroll reveals. Content is visible by default, so nothing hides if the CDN fails or motion is reduced.
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    // value cards rise in a wave: each starts just behind the one before
+    gsap.set('.card, .story, .stat', { opacity: 0, y: 96 });
+    ScrollTrigger.batch('.card, .story, .stat', {
+      start: 'top 82%', once: true,
+      onEnter: cards => {
+        // stats count up once, in step with the wave
+        cards.forEach((card, i) => {
+          const el = card.querySelector('.count');
+          if (!el) return;
+          const n = { v: 0 };
+          el.textContent = 0;
+          gsap.to(n, { v: +el.dataset.to, duration: .75, delay: i * .13, ease: 'power2.out',
+            onUpdate: () => { el.textContent = Math.round(n.v); } });
+        });
+        gsap.to(cards, {
+        opacity: 1, y: 0, duration: .75, stagger: .13, ease: 'back.out(1.4)',
+        overwrite: true, clearProps: 'opacity,transform'
+      });
+      }
+    });
+    document.querySelectorAll('[data-reveal]').forEach(el => {
+      gsap.from(el.dataset.reveal === 'stagger' ? el.children : el, {
+        opacity: 0, y: 24, duration: .6, stagger: .1, ease: 'power3.out', clearProps: 'opacity,transform',
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+      });
+    });
+  });
+}
+</script>
+</body>
+</html>
